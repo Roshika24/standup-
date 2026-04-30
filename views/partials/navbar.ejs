@@ -1,0 +1,48 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+ 
+    <a class="navbar-brand" href="/college">Stand up App</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="/standup">Home</a>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav ms-auto">
+
+        <% if (currentUser) { %>
+          
+          <li class="nav-item">
+            <span class="nav-link text-light">
+              Welcome, <%= currentUser.username %>
+            </span>
+          </li>
+
+          <li class="nav-item">
+            <a class="btn btn-outline-light ms-2" href="/logout">Logout</a>
+          </li>
+
+        <% } else { %>
+
+          <li class="nav-item">
+            <a class="btn btn-outline-light me-2" href="/login">Login</a>
+          </li>
+
+         
+          <li class="nav-item">
+            <a class="btn btn-warning" href="/register">Register</a>
+          </li>
+
+        <% } %>
+
+      </ul>
+    </div>
+  </div>
+</nav>

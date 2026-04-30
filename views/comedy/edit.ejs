@@ -1,0 +1,35 @@
+<form action="/standup/<%= item._id %>" method="POST">
+  
+  <input type="text" class="form-control" value="<%= item.comedianName %>" disabled>
+
+  <input type="number" name="totalShows" class="form-control" required>
+
+
+  <input type="text" name="genre" class="form-control" required>
+
+  <select name="isCouple" class="form-control" required>
+    <option value="true">Yes</option>
+    <option value="false">No</option>
+  </select>
+
+
+  <input type="number" name="passNumber" class="form-control" required>
+
+  <button class="btn btn-primary">Update</button>
+</form>
+
+<script>
+(() => {
+  'use strict'
+  const forms = document.querySelectorAll('.needs-validation')
+  forms.forEach(form => {
+    form.addEventListener('submit', event => {
+      if (!form.checkValidity()) {
+        event.preventDefault()
+        event.stopPropagation()
+      }
+      form.classList.add('was-validated')
+    })
+  })
+})();
+</script>

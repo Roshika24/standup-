@@ -1,0 +1,25 @@
+<% layout('layouts/boilerplate') %>
+
+<h2 class="mb-4">Comedy Details</h2>
+
+<div class="card">
+  <div class="card-body">
+
+    <h4 class="card-title"><%= item.comedianName %></h4>
+
+    <p><strong>Total Shows:</strong> <%= item.totalShows %></p>
+    <p><strong>Genre:</strong> <%= item.genre %></p>
+    <p><strong>Is Couple Show:</strong> 
+      <%= item.isCouple ? "Yes" : "No" %>
+    </p>
+    <p><strong>Pass Number:</strong> <%= item.passNumber %></p>
+
+    <p class="text-muted">
+      Created At: <%= item.createdAt.toDateString() %>
+    </p>
+
+    <a href="/standup/<%= item._id %>/edit" class="btn btn-warning">Edit</a>
+    <a href="/standup" class="btn btn-secondary">Back</a>
+
+  </div>
+</div>
